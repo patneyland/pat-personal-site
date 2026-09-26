@@ -124,7 +124,9 @@ window.ArcadeGames.snake = (function () {
       var side = Math.min(r.width, r.height) * (phone ? 1 : 0.92);
       cell = Math.floor(side / GRID);
       ox = Math.round((r.width - cell * GRID) / 2);
-      oy = Math.round((r.height - cell * GRID) / 2);
+      // A tall phone pins the board to the top so the empty space below it
+      // is a swipe area and the thumb never covers the snake.
+      oy = phone && r.height > r.width ? 0 : Math.round((r.height - cell * GRID) / 2);
       draw();
     }
 
