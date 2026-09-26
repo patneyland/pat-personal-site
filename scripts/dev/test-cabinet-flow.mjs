@@ -161,7 +161,7 @@ function fixture(search = '?game=snake', deferBoards = false, options = {}) {
   const find = s => { const el = document.querySelector(s); assert(el, `Missing ${s}`); return el; };
   return { window, document, find, mounted, requests, boardRequests, best, storage,
     score(value, id = window.ArcadeCabinet.currentGame()) { mounted[id].finish({ score: value, display: String(value) }); },
-    submit() { find('.ov-save').emit('click'); find('.ov-input').value = 'tester'; find('.ov-form').emit('submit'); },
+    submit() { find('.ov-input').value = 'tester'; find('.ov-form').emit('submit'); },
     retry() { find('.ov-again').emit('click'); }
   };
 }
@@ -176,8 +176,9 @@ function fixture(search = '?game=snake', deferBoards = false, options = {}) {
   assert.equal(h.document.querySelector('.practice-btn'), null, 'there is only one game mode');
   h.mounted.asteroids.start();
   h.mounted.asteroids.finish({ score: 900, display: '900' });
-  assert.equal(h.find('.ov-save').hidden, false, 'ordinary Asteroids results may be saved');
-  assert.equal(h.find('.ov-form').hidden, true, 'name entry is opt-in');
+  assert.equal(h.find('.ov-form').hidden, false, 'name entry opens by default');
+  assert.equal(h.find('.ov-save').hidden, true, 'no extra click to reach the name box');
+  assert.equal(h.find('.ov-again').textContent, 'SKIP', 'retry reads as skipping the save');
   assert.equal(h.document.querySelector('.ov-share'), null, 'result sharing is absent');
   assert.equal(h.requests.length, 0, 'game over never submits automatically');
   h.retry();
@@ -307,4 +308,23 @@ function fixture(search = '?game=snake', deferBoards = false, options = {}) {
   assert.equal(h.find('.ov-save').hidden, true, 'separate decision-paced Jev runs remain ineligible');
 }
 
-console.log('Cabinet/phone checks passed: optional submission, submission recovery, frozen benchmarks, URL preservation, credit rules, settings pause/resume/switch, keyboard isolation and focus trapping.');
+{
+  // Snake on the desktop arcade has no pause button; every other case keeps it.
+  const h = fixture(); await flush(); h.mounted.snake.start();
+  assert.equal(h.find('.screen-ui').dataset.state, 'playing');
+  assert.equal(h.find('.pause-btn').hidden, true, 'desktop Snake shows no pause button');
+}
+
+{
+  const h = fixture('?game=asteroids'); await flush();
+  h.mounted.asteroids.start(); await flush();
+  assert.equal(h.find('.pause-btn').hidden, false, 'other desktop games keep pause');
+}
+
+{
+  const h = fixture('?game=snake&phone=1', false, { phone: true }); await flush();
+  h.mounted.snake.start(); await flush();
+  assert.equal(h.find('.pause-btn').hidden, false, 'the phone keeps pause: the sheet needs it to resume');
+}
+
+console.log('Cabinet/phone checks passed: optional submission, submission recovery, frozen benchmarks, URL preservation, credit rules, settings pause/resume/switch, no pause on desktop Snake, keyboard isolation and focus trapping.');

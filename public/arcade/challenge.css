@@ -19,6 +19,8 @@ button:focus-visible { outline:2px solid var(--sc-score); outline-offset:3px; }
 .ov-comparison { color:var(--ink-warm); max-width:100%; }
 .ov-comparison.is-beat { color:var(--sc-score); }
 .screen-ui button.ov-again { min-height:48px; background:var(--sc-score); color:#000; border:2px solid var(--sc-score); border-radius:3px; padding:10px 24px; font-family:var(--font-arcade); font-size:12px; }
+/* While a score is waiting to be saved, SUBMIT is the main action and SKIP steps back. */
+.screen-ui button.ov-again.is-skip { background:none; color:var(--sc-rank); border-color:var(--sc-rule); font-size:10px; }
 .screen-ui .ov-save { min-width:180px; }
 .screen-ui .ov-msg:empty { display:none; }
 .screen-ui .ov-input { min-height:44px; }

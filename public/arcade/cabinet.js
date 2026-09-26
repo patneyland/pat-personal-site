@@ -29,6 +29,11 @@
   /* Jev lives on his own page. On the main arcade he appears nowhere but his
      row on the leaderboard - not in the markup, not on the attract screen. */
   var jevPage = root.classList.contains('jev-enabled');
+  /* Snake on the main arcade has no pause button: a run you can restart in a
+     second does not need one. The phone keeps it, because opening the settings
+     sheet pauses the run and that button is how you come back, and Jev's page
+     keeps it so a watcher can stop his run mid-game. */
+  function pausable() { return !(game && game.id === 'snake' && !phone && !jevPage); }
   function phoneMenuOpen() { return phone && root.getAttribute('data-sheet') === 'open'; }
   var picture = document.querySelector('.picture');
   var dial = document.querySelector('.dial');
@@ -119,13 +124,13 @@
       '<div class="ov-title ov-title-sm">GAME OVER</div>' +
       '<div class="ov-result"></div>' +
       '<div class="ov-comparison"></div>' +
-      '<button type="button" class="ov-again">TRY AGAIN</button>' +
       '<button type="button" class="ov-save">SAVE SCORE</button>' +
       '<form class="ov-form" autocomplete="off" hidden>' +
         '<label class="ov-label" for="ac-name">ENTER YOUR NAME</label>' +
         '<input id="ac-name" class="ov-input" maxlength="16" spellcheck="false" />' +
         '<button type="submit" class="ov-btn">SUBMIT</button>' +
       '</form>' +
+      '<button type="button" class="ov-again">TRY AGAIN</button>' +
       '<div class="ov-msg" role="status"></div>' +
     '</div>';
 
@@ -190,7 +195,7 @@
   }
   function paintUtilities() {
     var state = screen.dataset.state;
-    pauseBtn.hidden = state !== 'playing' && state !== 'paused';
+    pauseBtn.hidden = !pausable() || (state !== 'playing' && state !== 'paused');
     pauseBtn.textContent = state === 'paused' ? 'RESUME' : 'PAUSE';
     pauseOverlay.hidden = state !== 'paused';
     pauseOverlay.querySelector('.pause-note').textContent = game && game.id === 'minesweeper' ? 'TIMER KEEPS RUNNING' : '';
@@ -292,10 +297,15 @@
     ovMsg.textContent = '';
     ovMsg.className = 'ov-msg';
     ovBtn.disabled = !!(entry && sendingIds.has(entry.id));
-    ovForm.hidden = true;
-    ovSave.hidden = !entry;
+    /* Saving is the default: a ranked result opens with the name box filled
+       in and ready, and TRY AGAIN reads SKIP until the score is saved. Jev's
+       page hides the form, so it keeps the plain button. */
+    var asking = !!entry && !jevPage;
+    ovForm.hidden = !asking;
+    ovSave.hidden = true;
     ovOver.querySelector('.ov-title').textContent = result.lost ? 'GAME OVER' : game.id === 'minesweeper' ? 'BOARD CLEARED' : 'GAME OVER';
-    ovAgain.textContent = 'TRY AGAIN';
+    ovAgain.textContent = asking ? 'SKIP' : 'TRY AGAIN';
+    ovAgain.classList.toggle('is-skip', asking);
     ovResult.textContent = result.lost ? result.message || '' : 'YOU: ' + (result.display || '0');
     var target = entry ? entry.benchmark : runBenchmark;
     var actual = game.id === 'minesweeper' ? result.time_ms : result.score;
@@ -307,6 +317,12 @@
     ovInput.readOnly = !!(entry && (entry.owner || entry.player));
     ovInput.value = entry && entry.player ? entry.player : entry && entry.owner ? net.OWNER_NAME : net.getSavedPlayer();
     ovLabel.textContent = entry && (entry.owner || entry.player) ? 'PLAYING AS' : 'ENTER YOUR NAME';
+    // Focus only on desktop: on a phone it would throw the keyboard over the result.
+    if (asking && !phone && !ovInput.readOnly) {
+      ovInput.focus();
+      var end = ovInput.value.length;
+      if (ovInput.setSelectionRange) ovInput.setSelectionRange(end, end);
+    }
   }
 
   ovSave.addEventListener('click', function () {
@@ -340,6 +356,8 @@
       S.submit();
       ovForm.hidden = true;
       ovSave.hidden = true;
+      ovAgain.textContent = 'TRY AGAIN';
+      ovAgain.classList.remove('is-skip');
       pending = null;
       ovMsg.textContent = msg;
       ovMsg.className = 'ov-msg is-good';
@@ -366,6 +384,8 @@
   // Preserve native button activation while blocking document game shortcuts.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Tab') return;
+    // Escape leaves the name box, so R restarts again.
+    if (e.key === 'Escape' && e.target === ovInput && screen.dataset.state === 'over') { ovInput.blur(); return; }
     if (root.getAttribute('data-sheet') === 'open') return;
     if (stage.contains(e.target) && screen.dataset.state !== 'paused') return;
     var interactive = e.target.closest && e.target.closest('button,input,select,textarea,a,[contenteditable="true"]');
