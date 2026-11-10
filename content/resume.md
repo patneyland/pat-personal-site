@@ -54,14 +54,12 @@ pat at neylandsolutions.com
 **[Neyland Solutions](https://neylandsolutions.com)**
 *Oct 2025 to present*
 
-- Propose, build, and document AI-driven business automations and data
-  aggregation pipelines, turning unstructured sources into structured reports,
-  research, and analysis for client organizations
-- Audit existing operations and data workflows, identify inefficiencies, and
-  redesign processes through automation to improve reliability and reporting
-  quality
-- Teach owners, executives, and teams to use the latest AI and data tools, and
-  integrate them with how they already work
+- Build and install AI systems for small accounting firms: document
+  collection, source-document extraction, bookkeeping and the monthly close
+- Audit where a firm's busy-season hours go, then redesign the workflow so
+  every AI output links to its source and a person signs off
+- Train accounting teams to use and review the systems, and support them after
+  install
 
 ### Research Assistant
 

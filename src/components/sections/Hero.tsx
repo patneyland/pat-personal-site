@@ -227,9 +227,9 @@ export default function Hero() {
                 </h1>
 
                 <p className="text-body" style={{ color: F.ink }}>
-                  I am a child of God, dad, and husband. For work, I am an AI
-                  expert and act as a fractional Chief AI Officer through the
-                  company{" "}
+                  I am a child of God, dad, and husband. For work, I help
+                  accountants spend more time with their families by building
+                  AI systems for small accounting firms through my company{" "}
                   <a
                     href="https://neylandsolutions.com"
                     target="_blank"
@@ -238,7 +238,7 @@ export default function Hero() {
                   >
                     Neyland Solutions
                   </a>
-                  , which I co-founded with my brother, Blake.
+                  .
                 </p>
                 <p className="mt-3 text-body" style={{ color: F.ink }}>
                   I love building cool stuff, watching people get excited about AI

@@ -19,7 +19,7 @@ The site tells Patrick's story. It is not a resume or a portfolio dump. It is a 
 2. **Master's in Financial Economics** — halfway through, ChatGPT launched. Got hooked immediately.
 3. **PhD in Accounting** — wanted to research AI's effect on the accounting profession. Hit a wall: not enough data yet, AI is too new.
 4. **Arizona Department of Revenue encounter** — working with them, asked how they were using AI. Answer: "We don't have bandwidth." Realized the gap: institutions *want* AI but can't navigate it alone.
-5. **Founded Neyland Solutions** — to help companies and institutions implement AI so they can do better work. Pragmatic, not theoretical.
+5. **Founded Neyland Solutions** — now accounting-only (since 2026-11-09): AI systems for small accounting firms, so accountants spend more time with their families. Never describe it as fractional Chief AI Officer or general AI consulting.
 
 ## Positioning
 

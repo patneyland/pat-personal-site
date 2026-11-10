@@ -643,9 +643,9 @@ export default function Story({
                 I took a leave of absence to start AI consulting, to better
                 understand it and help businesses implement it, so I&apos;d be a
                 much better informed researcher. I started Neyland Solutions to
-                formalize this consulting practice. Right now, I am helping
-                businesses use AI to generate revenue and improve their
-                operations.
+                formalize this consulting practice. Now it serves one
+                profession: I build AI systems for small accounting firms, so
+                accountants can spend more time with their families.
               </Note>
               <div className="flex flex-wrap items-start justify-center gap-6">
                 <Polaroid

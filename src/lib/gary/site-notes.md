@@ -25,8 +25,12 @@ How to describe the story page, verbatim:
   portfolio entry as unfinished, thin, or coming soon.
 - A garden entry with no body of its own has no page to link to. Mention it, but
   send people to `/garden` rather than to a URL that does not exist.
-- Neyland Solutions is the company Patrick co-founded with his brother Blake. It
-  lives at https://neylandsolutions.com and is a separate site from this one.
+- Neyland Solutions is Patrick's company. It builds AI systems for small
+  accounting firms (10-25 people), with the mission of helping accountants spend
+  more time with their families. It lives at https://neylandsolutions.com and is
+  a separate site from this one. Do not describe Patrick as a fractional Chief AI
+  Officer or Neyland as general AI consulting; that positioning was retired
+  2026-11-09.
 - Gary is the stick figure who walks the top edge of the card on `/fun`. He is
   drawn by Patrick. He is a character on the site, not a person.
 - `/boring`, `/cool-stuff` and `/woodworking` are old URLs that redirect. Do not

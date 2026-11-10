@@ -1,6 +1,6 @@
 # Patrick Neyland, Personal Site
 
-The personal site of Patrick Neyland: the AI and accounting guy. Hands-on work in AI and operations, built on a background in accounting and financial economics. Founder of [Neyland Solutions](https://neylandsolutions.com), where I help companies and institutions actually put AI to work.
+The personal site of Patrick Neyland: the AI and accounting guy. Hands-on work in AI and operations, built on a background in accounting and financial economics. Founder of [Neyland Solutions](https://neylandsolutions.com), where I build AI systems that help accountants spend more time with their families.
 
 > ▶ Live site: `<ADD DEPLOYED URL>`
 
@@ -61,4 +61,4 @@ The site is built and actively evolving. I am planning a rebuild, so expect the 
 
 ## Connect
 
-Built by Patrick Neyland. The company arm is [Neyland Solutions](https://neylandsolutions.com), where I help teams implement AI and do better work.
+Built by Patrick Neyland. The company arm is [Neyland Solutions](https://neylandsolutions.com), which builds AI systems for small accounting firms.
