@@ -690,3 +690,17 @@ body:has(.boring) { background: #ffffff; color: #000000; }
   .scripture-track,
   .scripture-intro { animation: none; }
 }
+
+/* Interactive pieces embedded in a garden entry (public/garden/*.html).
+   The reading column is 680px, too tight for a 3D scene, so the frame breaks
+   out to the wide container and centres on the column. The embedded page sets
+   its own height and follows the theme toggle. */
+.garden-prose .garden-embed {
+  display: block;
+  border: 0;
+  width: min(1100px, calc(100vw - 2rem));
+  height: 1400px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+}
